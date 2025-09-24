@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block title %}Héros{% endblock %}
+{% block content %}
+<h2>{{ T['hero'] }}</h2>
+{% if hero %}
+  <div class="hero-card">
+    <div><strong>{{ hero.name }}</strong> ({{ hero.language|upper }})</div>
+    <div>HAB: {{ hero.combat_skill }} — END: {{ hero.endurance }} — Or: {{ hero.gold }}</div>
+  </div>
+{% else %}
+  <p>Aucun héros actif.</p>
+{% endif %}
+{% endblock %}

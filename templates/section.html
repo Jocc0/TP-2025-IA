@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — § {{ section.number }}{% endblock %}
+{% block content %}
+<article class="reading">
+  <header class="section-head">
+    <h2>{{ book.title }} — {% if section.number == 'title' %}{{ T['title'] }}{% else %}{{ T['section'] }} {{
+      section.number }}{% endif %}</h2>
+  </header>
+
+  <div class="section-content">
+    {{ section.content_html | prepare_section(book.code) | safe }}
+  </div>
+
+  {% if needs_roll %}
+  <div class="tools">
+    <button id="rollBtn">🎲 {{ T['roll'] }}</button>
+    <span id="rollOut" aria-live="polite"></span>
+  </div>
+  <script>
+    document.getElementById('rollBtn').addEventListener('click', async () => {
+      const r = await fetch('{{ url_for("roll") }}');
+      const j = await r.json();
+      document.getElementById('rollOut').textContent = '→ ' + j.roll;
+    });
+  </script>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ T['library'] }} — {{ T['site_title'] }}{% endblock %}
+
+{% block content %}
+<h2>{{ T['library'] }} ({{ lang|upper if lang else 'EN' }})</h2>
+
+{% if not books %}
+<p>{{ T['no_books'] }}</p>
+{% else %}
+<div class="book-grid">
+  {% for b in books %}
+  {% set playable = b.id in playable_ids %}
+
+  {% if playable %}
+  <a class="book-card" href="{{ url_for('show_book', code=b.code) }}">
+    <div class="cover-wrap">
+      <img src="{{ url_for('cover', lang=lang, code=b.code) }}" alt="Cover of {{ b.title or b.code }}"
+        onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.png') }}'">
+    </div>
+    <div class="book-meta">
+      <div class="book-code">{{ b.code }}</div>
+      <div class="book-title">{{ b.title or 'Sans titre' }}</div>
+    </div>
+  </a>
+  {% else %}
+  <div class="book-card disabled">
+    <div class="cover-wrap">
+      <img src="{{ url_for('cover', lang=lang, code=b.code) }}" alt="Cover of {{ b.title or b.code }}"
+        onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.png') }}'">
+      <div class="badge">{{ T['not_playable'] }}</div>
+    </div>
+    <div class="book-meta">
+      <div class="book-code">{{ b.code }}</div>
+      <div class="book-title">{{ b.title or 'Sans titre' }}</div>
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

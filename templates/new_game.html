@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Nouvelle partie{% endblock %}
+{% block content %}
+<h2>{{ T['new_game'] }}</h2>
+<form method="post" class="form-card">
+  <label>Nom
+    <input type="text" name="name" required value="Kai">
+  </label>
+  <label>Habileté de combat
+    <input type="number" name="combat_skill" value="15" min="1" max="30">
+  </label>
+  <label>Endurance
+    <input type="number" name="endurance" value="25" min="1" max="50">
+  </label>
+  <button type="submit">{{ T['new_game'] }}</button>
+</form>
+{% endblock %}

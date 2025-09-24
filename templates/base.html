@@ -1,0 +1,25 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Lone Wolf{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo"><a href="{{ url_for('index') }}">{{ T['site_title'] }}</a></h1>
+    <nav class="lang-switch">
+      <a href="{{ url_for('set_lang', lang='en') }}">EN</a>
+      <a href="{{ url_for('set_lang', lang='es') }}">ES</a>
+      <a href="{{ url_for('set_lang', lang='fr') }}">FR</a>
+      <a href="{{ url_for('hero_view') }}">{{ T['hero'] }}</a>
+      <a href="{{ url_for('new_game') }}">{{ T['new_game'] }}</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
